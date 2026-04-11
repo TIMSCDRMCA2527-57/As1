@@ -2,6 +2,9 @@
 
 echo Running script...
 
+REM Delete old report folder
+if exist report rmdir /s /q report
+
 mkdir report
 
 echo ^<html^> > report\index.html
