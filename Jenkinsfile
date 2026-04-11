@@ -5,15 +5,14 @@ pipeline {
 
         stage('Run Script') {
             steps {
-                sh 'chmod +x script.sh'
-                sh './script.sh'
+                bat 'script.bat'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'mkdir -p /tmp/jenkins-deploy'
-                sh 'cp -r report/* /tmp/jenkins-deploy/'
+                bat 'mkdir C:\\jenkins-deploy'
+                bat 'xcopy report C:\\jenkins-deploy\\ /E /I /Y'
             }
         }
     }
@@ -22,13 +21,13 @@ pipeline {
         success {
             mail to: 'your-email@gmail.com',
                  subject: "SUCCESS: Job ${env.JOB_NAME}",
-                 body: "Build succeeded!"
+                 body: "Build successful. Report deployed."
         }
 
         failure {
             mail to: 'your-email@gmail.com',
                  subject: "FAILURE: Job ${env.JOB_NAME}",
-                 body: "Build failed!"
+                 body: "Build failed."
         }
     }
 }
