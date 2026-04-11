@@ -3,12 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git 'https://github.com/fbf-57/As1.git'
-            }
-        }
-
         stage('Run Script') {
             steps {
                 sh 'chmod +x script.sh'
@@ -28,13 +22,13 @@ pipeline {
         success {
             mail to: 'your-email@gmail.com',
                  subject: "SUCCESS: Job ${env.JOB_NAME}",
-                 body: "Build succeeded! Report deployed."
+                 body: "Build succeeded!"
         }
 
         failure {
             mail to: 'your-email@gmail.com',
                  subject: "FAILURE: Job ${env.JOB_NAME}",
-                 body: "Build failed. Check Jenkins."
+                 body: "Build failed!"
         }
     }
 }
